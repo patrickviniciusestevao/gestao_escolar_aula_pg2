@@ -1,0 +1,7 @@
+/* Tailwind v4: uma única linha importa tudo (base, componentes e utilitários). */
+@import "tailwindcss";
+
+/*
+  A direção visual definitiva (cores, fontes, espaçamentos) será definida
+  na etapa de telas, registrada em docs/design.md e aplicada aqui via @theme.
+*/

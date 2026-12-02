@@ -1,0 +1,29 @@
+# Dependências e build
+node_modules
+dist
+dist-ssr
+
+# Variáveis de ambiente (nunca vão para o GitHub)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / sistema
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel
+
+# Claude Code: configurações pessoais (o settings.json do projeto é versionado)
+.claude/settings.local.json
+
+# Referência local de outro projeto (contém logins e documentos de terceiros) — nunca versionar
+estrutura_legado/

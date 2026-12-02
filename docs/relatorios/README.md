@@ -1,0 +1,56 @@
+# Relatórios de desenvolvimento
+
+Um relatório por prompt que altera o projeto. Garante rastreabilidade: o que foi pedido, o que foi feito,
+o conceito da disciplina aplicado, como testar, o que ficou pendente e o que precisa de ação do dono.
+
+## Convenção de nome
+`R-NNN_AAAA-MM-DD_titulo-curto.md`: numeração sequencial, nunca reutilizada.
+
+## Índice
+
+| ID | Data | Etapa | Título | Commit |
+|---|---|---|---|---|
+| [R-001](R-001_2026-11-30_estrutura-e-instalacao.md) | 2026-11-30 | 0 | Estrutura do projeto e instalação | pendente (B-01) |
+| [R-002](R-002_2026-11-30_concepcao.md) | 2026-11-30 | 1 | Concepção: visão, histórias e modelo de dados | pendente (B-01) |
+| [R-003](R-003_2026-11-30_analise-legado-e-harness.md) | 2026-11-30 | 1a | Análise do legado e adoção do harness | pendente (B-01) |
+| [R-004](R-004_2026-12-02_push-e-quadro.md) | 2026-12-02 | — | Repositório renomeado, push a cada prompt e Quadro dos Projetos | pendente (B-01) |
+
+## Modelo
+
+```markdown
+# R-NNN — <Título>
+
+| Campo | Valor |
+|---|---|
+| Data | AAAA-MM-DD |
+| Etapa | <n> — <nome> (ver docs/roadmap.md) |
+| Branch / commit | main / <hash ou "pendente"> |
+| Status | Concluído — aguardando validação |
+
+## Pedido
+<resumo do que o dono pediu neste prompt>
+
+## O que foi feito
+- <mudança> — `caminho/arquivo`
+
+## Conceito da disciplina aplicado
+- <props, state, Context, Router, useQuery, RLS… e onde aparece>
+
+## Decisões tomadas
+- <decisão e motivo> (registrar em docs/decisoes.md)
+
+## Como testar
+1. <passo a passo para o dono/aluno>
+
+## Ação necessária do dono
+- [ ] <ex.: executar o SQL / validar a etapa / responder P-NN>
+
+## Pendências / próximos passos
+- <o que fica para a próxima etapa>
+
+## Verificação realizada
+- <checagem feita (build, etc.)> e o que **não** foi testado
+
+## Commit sugerido
+`tipo(etapa-N): resumo`
+```
