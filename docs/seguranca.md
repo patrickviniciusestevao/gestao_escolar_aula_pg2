@@ -7,7 +7,7 @@
 - [x] `estrutura_legado/` fora do git (contém logins e documentos de outro projeto).
 - [x] Antes do primeiro push: conferir `git status` e `git ls-files` (nada de `.env`, `node_modules`, `dist`).
 - [ ] Frontend usa **só** `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`. A `service_role` nunca aparece no frontend, no GitHub ou em variáveis `VITE_*`.
-- [ ] Chaves coladas em conversas com IA: gerar novas antes de publicar.
+- [ ] Chaves coladas em conversas com IA: gerar novas antes de publicar. (02/12/2026: a chave **publishable** foi colada no chat — ela é pública por natureza e protegida pelo RLS; trocar só se quiser. A `service_role` nunca foi colada.)
 
 ## Supabase
 - [x] **RLS ligado em todas as tabelas** (schema executado em 02/12/2026 — conferir de novo na etapa 19) (conferir no painel: nenhuma tabela "unrestricted").

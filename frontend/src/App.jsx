@@ -1,14 +1,30 @@
-// Componente raiz. Por enquanto é só uma página de verificação da instalação.
-// Na etapa de rotas, aqui ficarão as <Routes> com Layout, RotaPrivada, RotaAdmin e a página 404.
+import { useAuth } from './contexts/useAuth'
+import Carregando from './components/Carregando'
+import MensagemErro from './components/MensagemErro'
+import Login from './pages/Login'
+import ContaDesativada from './pages/ContaDesativada'
+import PainelProvisorio from './pages/PainelProvisorio'
+
+// Componente raiz (etapa 6). Decide o que mostrar a partir do AuthContext:
+//   carregando → erro ao ler o perfil → sem sessão (login) → conta desativada → painel.
+// Na etapa 7 isto vira <Routes> com RotaPrivada, rota por perfil, Layout e 404.
 export default function App() {
-  return (
-    <main className="min-h-screen grid place-items-center bg-slate-50 p-6">
-      <div className="max-w-md text-center">
-        <h1 className="text-2xl font-semibold text-slate-900">Frequência Escolar</h1>
-        <p className="mt-2 text-slate-600">
-          Fundação do projeto instalada: React + Vite, Tailwind, React Router, TanStack Query e Supabase.
-        </p>
-      </div>
-    </main>
-  )
+  const { sessao, perfil, carregando, erroPerfil, tentarPerfilDeNovo, sair } = useAuth()
+
+  if (carregando) return <Carregando texto="Verificando sua sessão…" />
+
+  if (!sessao) return <Login />
+
+  if (erroPerfil) {
+    return (
+      <main className="mx-auto max-w-md p-6">
+        <MensagemErro titulo="Não foi possível carregar o seu perfil." detalhe={erroPerfil.message} aoTentarDeNovo={tentarPerfilDeNovo} />
+        <button type="button" onClick={sair} className="mt-4 text-sm text-slate-700 underline">Sair</button>
+      </main>
+    )
+  }
+
+  if (!perfil.ativo) return <ContaDesativada />
+
+  return <PainelProvisorio />
 }
