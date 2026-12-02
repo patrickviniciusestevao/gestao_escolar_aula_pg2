@@ -13,11 +13,23 @@ Descrita no [README](../README.md#estrutura) e no [HARNESS](../HARNESS.md#estrut
 | O quê | Onde | Etapa |
 |---|---|---|
 | Criar o projeto | painel do Supabase | ✅ criado pelo dono em 2026-12-02 |
-| Executar `database/schema.sql` | SQL Editor (o dono executa) | 4 |
-| Desligar **Allow new users to sign up** (sem cadastro público) | Authentication → Sign In / Providers | 4 |
-| Desligar **Confirm email** (limite de e-mails por hora trava a turma) | Authentication → Sign In / Providers → Email | 4 |
-| Criar contas de teste e promover o 1º admin via SQL | Authentication → Users → Add user (marcar *Auto Confirm*) + SQL | 5 |
+| Executar `database/schema.sql` | SQL Editor (o dono executa) | ✅ 4 |
+| Desligar **Allow new users to sign up** (sem cadastro público) | Authentication → Sign In / Providers | ✅ 4 |
+| Desligar **Confirm email** (limite de e-mails por hora trava a turma) | Authentication → Sign In / Providers → Email | ✅ 4 |
+| Criar contas de teste e promover o 1º admin via SQL | Authentication → Users → Add user (marcar *Auto Confirm*) + `database/seed_dados_ficticios.sql` | 5 |
 | Cadastrar o domínio da Vercel em **Site URL** e **Redirect URLs** | Authentication → URL Configuration | 20 |
+
+## Contas de teste (etapa 5)
+Todas fictícias, no domínio reservado `example.com`. **As senhas ficam só com o dono** (nunca no repositório).
+
+| E-mail | Perfil | Para que serve |
+|---|---|---|
+| `admin@example.com` | admin | 1º admin, promovido pelo seed |
+| `prof.ana@example.com` | professor A | Matemática e Língua Portuguesa no 6º Ano A |
+| `prof.bruno@example.com` | professor B | Ciências e História no 7º Ano B |
+| `resp.carla@example.com` | responsável A | filhos Alfa (6º A) e Épsilon (7º B) |
+| `resp.daniel@example.com` | responsável B | filhos Alfa (compartilhado com a Carla) e Beta (6º A) |
+| `resp.inativo@example.com` | responsável desativado | vinculado ao Gama, mas não vê nada (T14) |
 
 ## Variáveis
 | Variável | Onde fica | Pública? |

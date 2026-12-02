@@ -10,11 +10,11 @@
 - [ ] Chaves coladas em conversas com IA: gerar novas antes de publicar.
 
 ## Supabase
-- [ ] **RLS ligado em todas as tabelas** (conferir no painel: nenhuma tabela "unrestricted").
+- [x] **RLS ligado em todas as tabelas** (schema executado em 02/12/2026 — conferir de novo na etapa 19) (conferir no painel: nenhuma tabela "unrestricted").
 - [ ] Usuário não altera o próprio `role` nem o próprio `ativo` (política + trigger).
 - [ ] Conta desativada (`ativo = false`) não lê nem grava nada.
 - [ ] Mensagens visíveis só para remetente e destinatário; o admin não lê mensagens.
-- [ ] Cadastro público desativado em Auth ("Allow new users to sign up" desligado); confirmação de e-mail desativada nas aulas.
+- [x] Cadastro público desativado em Auth (informado pelo dono em 02/12/2026) ("Allow new users to sign up" desligado); confirmação de e-mail desativada nas aulas.
 - [ ] Criação de contas só pelo admin, em ambiente servidor (Edge Function com a `service_role` como secret) ou pelo painel.
 - [ ] Rodar os **Security Advisors** do Supabase antes do deploy.
 - [ ] Testes negativos de RLS (etapa 19): professor A × professor B, responsável A × responsável B, responsável × rota de admin.
