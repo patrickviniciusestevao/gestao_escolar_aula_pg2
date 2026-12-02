@@ -45,6 +45,9 @@ Repositório: https://github.com/patrickviniciusestevao/gestao_escolar_aula_pg2 
 
 ## Vercel
 Projeto **já ligado** ao repositório (confirmado pelo dono em 2026-12-02): cada push na `main` gera um deploy.
+Endereço de produção: **https://gestao-escolar-aula-pg2.vercel.app**. Projeto do Supabase: `https://tdttdfkmtwhcgrkqythd.supabase.co`
+(a URL do projeto é pública; **sem** `/rest/v1/` no final — o supabase-js acrescenta esse caminho sozinho).
 - Root Directory = `frontend`, preset Vite.
-- Variáveis `VITE_*` no painel (até lá, o site publica só a tela inicial; o login precisa delas, etapa 6).
+- Variáveis `VITE_*`: Settings → **Environment Variables** → Add → marcar Production e Preview → salvar → **Redeploy**
+  (o Vite grava as variáveis no build; sem um deploy novo, o site continua sem elas). Sem elas o site mostra "Configuração do Supabase ausente" (B-05).
 - `frontend/vercel.json` reescreve todas as rotas para `/index.html`.
