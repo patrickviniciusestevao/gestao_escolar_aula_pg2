@@ -10,10 +10,11 @@ o conceito da disciplina aplicado, como testar, o que ficou pendente e o que pre
 
 | ID | Data | Etapa | Título | Commit |
 |---|---|---|---|---|
-| [R-001](R-001_2026-11-30_estrutura-e-instalacao.md) | 2026-11-30 | 0 | Estrutura do projeto e instalação | pendente (B-01) |
-| [R-002](R-002_2026-11-30_concepcao.md) | 2026-11-30 | 1 | Concepção: visão, histórias e modelo de dados | pendente (B-01) |
-| [R-003](R-003_2026-11-30_analise-legado-e-harness.md) | 2026-11-30 | 1a | Análise do legado e adoção do harness | pendente (B-01) |
-| [R-004](R-004_2026-12-02_push-e-quadro.md) | 2026-12-02 | — | Repositório renomeado, push a cada prompt e Quadro dos Projetos | pendente (B-01) |
+| [R-001](R-001_2026-11-30_estrutura-e-instalacao.md) | 2026-11-30 | 0 | Estrutura do projeto e instalação | 86e278c |
+| [R-002](R-002_2026-11-30_concepcao.md) | 2026-11-30 | 1 | Concepção: visão, histórias e modelo de dados | 86e278c |
+| [R-003](R-003_2026-11-30_analise-legado-e-harness.md) | 2026-11-30 | 1a | Análise do legado e adoção do harness | 86e278c |
+| [R-004](R-004_2026-12-02_push-e-quadro.md) | 2026-12-02 | — | Repositório renomeado, push a cada prompt e Quadro dos Projetos | 86e278c |
+| [R-005](R-005_2026-12-02_validacao-etapas-1-e-1a.md) | 2026-12-02 | 1, 1a | Validação das etapas 1 e 1a pelo PO/SM e primeiro push | ver git log |
 
 ## Modelo
 

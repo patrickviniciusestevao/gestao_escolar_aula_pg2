@@ -8,7 +8,6 @@
 
 | # | Pergunta / proposta | Recomendação do agente | Bloqueia |
 |---|---|---|---|
-| P-01 | Validar a concepção (visão, histórias, modelo de dados) em [concepcao.md](concepcao.md) | — | 2 |
 | P-02 | Consolidar `matriculas` em `alunos.id_turma` (perde o histórico de troca de turma)? | Sim, mais simples para 2 aulas | 3 |
 | P-03 | Remover `conversas`: mensagens agrupadas por aluno + participantes? | Sim | 3 |
 | P-04 | Chamar `professores_turmas` de `ofertas`? | Sim, nome mais claro | 3 |
@@ -23,4 +22,5 @@
 | # | Pergunta | Resposta | Data |
 |---|---|---|---|
 | P-00 | Perfis: `admin`/`usuario` (Prompt 2) ou `admin`/`professor`/`responsavel` (Prompt 1)? | Prompt 1: três perfis, sem cadastro público (D-01) | 2026-11-30 |
+| P-01 | Validar a concepção (visão, histórias, modelo de dados) | Validada pelo PO/SM no Quadro dos Projetos (etapa 1). As propostas P-02 a P-09 continuam abertas | 2026-12-02 |
 | P-10 | Git: commits na `main` e quando fazer push? | Commit + push na `main` ao final de **cada prompt** (D-08) | 2026-12-02 |

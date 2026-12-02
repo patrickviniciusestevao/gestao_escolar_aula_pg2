@@ -17,9 +17,9 @@ Ajuste sem avançar: `Corrija na etapa 5: <o que está errado>` (gera um relató
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
 | 0 | Estrutura de pastas, instalação (Vite, Tailwind v4, Router, React Query, supabase-js), Git | Front + Docs | Prompt 2 | ✅ | [R-001](relatorios/R-001_2026-11-30_estrutura-e-instalacao.md) |
-| 1 | Concepção: visão, histórias [SEG]/[QUA], modelo de dados | Docs | Prompt 1, itens 1–3 | ☑️ | [R-002](relatorios/R-002_2026-11-30_concepcao.md) |
-| 1a | Análise do legado e harness (relatórios, roadmap, decisões, hook) | Docs | — | ☑️ | [R-003](relatorios/R-003_2026-11-30_analise-legado-e-harness.md) |
-| 2 | Permissões (entidade × ação × perfil + RLS), telas e rotas, documentação | Docs | Prompt 1, itens 4–6 | 🔒 P-01 | — |
+| 1 | Concepção: visão, histórias [SEG]/[QUA], modelo de dados | Docs | Prompt 1, itens 1–3 | ✅ validada pelo PO/SM em 02/12/2026 | [R-002](relatorios/R-002_2026-11-30_concepcao.md) |
+| 1a | Análise do legado e harness (relatórios, roadmap, decisões, hook) | Docs | — | ✅ validada pelo PO/SM em 02/12/2026 | [R-003](relatorios/R-003_2026-11-30_analise-legado-e-harness.md) |
+| 2 | Permissões (entidade × ação × perfil + RLS), telas e rotas, documentação | Docs | Prompt 1, itens 4–6 | ⏳ | — |
 | 3 | `database/schema.sql` comentado: tabelas, constraints, triggers, `is_admin()`, RLS | Banco | concepção §3 | ⏳ | — |
 | 4 | Dono executa o schema no Supabase; desativa confirmação de e-mail e cadastro público; cria o projeto | Dono | — | ⏳ | — |
 | 5 | Dados fictícios (turmas, disciplinas, alunos), contas de teste e promoção do 1º admin | Banco | — | ⏳ | — |
