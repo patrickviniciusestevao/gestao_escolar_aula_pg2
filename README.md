@@ -13,6 +13,8 @@ Aplicação web didática (disciplina Desenvolvimento Front-end) para professore
 | Ver a visão, as histórias e o modelo de dados | [docs/concepcao.md](docs/concepcao.md) |
 | Ver a etapa atual / pedir a próxima | [docs/roadmap.md](docs/roadmap.md) — uma etapa = um prompt |
 | Ver o histórico do que foi feito | [docs/relatorios/](docs/relatorios/README.md) |
+| Ver permissões, telas e rotas | [docs/permissoes.md](docs/permissoes.md) · [docs/telas-e-rotas.md](docs/telas-e-rotas.md) |
+| Configurar Supabase, variáveis e Vercel | [docs/ambiente.md](docs/ambiente.md) |
 | Decisões e perguntas em aberto | [docs/decisoes.md](docs/decisoes.md) · [docs/pendencias.md](docs/pendencias.md) |
 | Segurança antes do deploy | [docs/seguranca.md](docs/seguranca.md) |
 

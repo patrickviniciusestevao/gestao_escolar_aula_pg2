@@ -21,6 +21,9 @@ faltas, conceito, cota de faltas e trocam mensagens com os professores. Projeto 
 | Requisitos, perfis, regras de negócio, escopo | [specs/PROMPT_1_Concepcao_Frequencia_Escolar.md](specs/PROMPT_1_Concepcao_Frequencia_Escolar.md) |
 | Stack, estrutura, regras técnicas, forma de trabalho | [specs/PROMPT_2_Especificacao_Tecnica_React_Supabase.md](specs/PROMPT_2_Especificacao_Tecnica_React_Supabase.md) |
 | Visão, histórias e modelo de dados | [docs/concepcao.md](docs/concepcao.md) |
+| Permissões (matriz + RLS) e testes negativos | [docs/permissoes.md](docs/permissoes.md) |
+| Telas e rotas por perfil | [docs/telas-e-rotas.md](docs/telas-e-rotas.md) |
+| Supabase, variáveis, GitHub e Vercel | [docs/ambiente.md](docs/ambiente.md) |
 | Etapas e status | [docs/roadmap.md](docs/roadmap.md) |
 | Decisões tomadas | [docs/decisoes.md](docs/decisoes.md) |
 | Perguntas em aberto para o dono | [docs/pendencias.md](docs/pendencias.md) |

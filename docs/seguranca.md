@@ -5,7 +5,7 @@
 ## Segredos e repositório
 - [x] `.env` fora do git (`.gitignore`); só `.env.example` versionado.
 - [x] `estrutura_legado/` fora do git (contém logins e documentos de outro projeto).
-- [ ] Antes do primeiro push: conferir `git status` e `git ls-files` (nada de `.env`, `node_modules`, `dist`).
+- [x] Antes do primeiro push: conferir `git status` e `git ls-files` (nada de `.env`, `node_modules`, `dist`).
 - [ ] Frontend usa **só** `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`. A `service_role` nunca aparece no frontend, no GitHub ou em variáveis `VITE_*`.
 - [ ] Chaves coladas em conversas com IA: gerar novas antes de publicar.
 

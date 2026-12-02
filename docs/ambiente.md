@@ -1,0 +1,34 @@
+# Ambiente — Supabase, variáveis, GitHub e Vercel
+
+> Item 6 do Prompt 1. **Nenhuma credencial real neste arquivo.** O que falta conferir antes do deploy está em [seguranca.md](seguranca.md).
+
+## Estrutura do repositório
+Descrita no [README](../README.md#estrutura) e no [HARNESS](../HARNESS.md#estrutura-do-repositório) (`docs/`, `specs/`, `frontend/`, `database/`).
+
+## Supabase
+| O quê | Onde | Etapa |
+|---|---|---|
+| Criar o projeto (região São Paulo) | painel do Supabase | 4 |
+| Executar `database/schema.sql` | SQL Editor (o dono executa) | 4 |
+| Desligar **Allow new users to sign up** (sem cadastro público) | Authentication → Sign In / Providers | 4 |
+| Desligar **Confirm email** (limite de e-mails por hora trava a turma) | Authentication → Sign In / Providers → Email | 4 |
+| Criar contas de teste e promover o 1º admin via SQL | Authentication → Users → Add user (marcar *Auto Confirm*) + SQL | 5 |
+| Cadastrar o domínio da Vercel em **Site URL** e **Redirect URLs** | Authentication → URL Configuration | 20 |
+
+## Variáveis
+| Variável | Onde fica | Pública? |
+|---|---|---|
+| `VITE_SUPABASE_URL` | `frontend/.env` (local) e Vercel → Settings → Environment Variables | sim — vai para o navegador |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | idem | sim — só funciona junto com o RLS |
+| `SUPABASE_SERVICE_ROLE_KEY` | **somente** em *secrets* de Edge Function (etapa 18), se ela existir | **não** — nunca no front, no GitHub ou com prefixo `VITE_` |
+
+Modelo sem valores: [`frontend/.env.example`](../frontend/.env.example). O `.env` está no `.gitignore`.
+
+## GitHub
+Repositório: https://github.com/patrickviniciusestevao/gestao_escolar_aula_pg2 (branch `main`). Commit + push ao fim de cada prompt (D-08).
+
+## Vercel
+Projeto **já ligado** ao repositório (confirmado pelo dono em 2026-12-02): cada push na `main` gera um deploy.
+- Root Directory = `frontend`, preset Vite.
+- Variáveis `VITE_*` no painel (até lá, o site publica só a tela inicial; o login precisa delas, etapa 6).
+- `frontend/vercel.json` reescreve todas as rotas para `/index.html`.

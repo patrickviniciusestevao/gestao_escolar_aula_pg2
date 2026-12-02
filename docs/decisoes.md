@@ -13,3 +13,11 @@
 | D-06 | 2026-11-30 | Prompts do professor movidos para `specs/`; `estrutura_legado/` fica fora do git (contém logins e documentos de outro projeto) | R-003 |
 | D-07 | 2026-11-30 | Git: commits na `main`, um por etapa, `tipo(etapa-N): resumo`; push só com autorização do dono (o push dispara deploy na Vercel) | R-003 — confirmar em P-10 |
 | D-08 | 2026-12-02 | Ao final de cada prompt: commit + push na `main` para o repositório renomeado `gestao_escolar_aula_pg2` e atualização do artefato Quadro dos Projetos. Substitui a parte "push só com autorização" da D-07 | R-004 (pedido do dono) |
+| D-09 | 2026-12-02 | Matrícula consolidada em `alunos.id_turma` (sem tabela `matriculas`; perde o histórico de troca de turma) | P-02 (aceita pelo dono como sugerido) |
+| D-10 | 2026-12-02 | Sem tabela `conversas`: `mensagens` guarda aluno, remetente e destinatário | P-03 (aceita pelo dono como sugerido) |
+| D-11 | 2026-12-02 | `professores_turmas` passa a se chamar `ofertas` | P-04 (aceita pelo dono como sugerido) |
+| D-12 | 2026-12-02 | Situação dos cadastros como `ativo boolean` (sem lista de status) | P-05 (aceita pelo dono como sugerido) |
+| D-13 | 2026-12-02 | Aula completa: "Salvar" só com todos os alunos marcados; frequências gravadas num único `insert`; sem coluna de situação na aula | P-06 (aceita pelo dono como sugerido) |
+| D-14 | 2026-12-02 | Conceito e cota calculados no frontend, com as faixas num único arquivo | P-07 (aceita pelo dono como sugerido) |
+| D-15 | 2026-12-02 | Professor **edita** as próprias ocorrências e **não exclui** (preserva o histórico) | P-08 (aceita pelo dono como sugerido) |
+| D-16 | 2026-12-02 | Contas de professor e responsável pelo plano B: o admin cria no painel do Supabase e completa nome e perfil na aplicação; Edge Function fica para a etapa 18 | P-09 (aceita pelo dono como sugerido) |

@@ -1,8 +1,8 @@
 # Concepção — Sistema de Controle de Frequência Escolar
 
-> **Status: Proposta — aguardando validação do dono** (itens 1 a 3 do Prompt 1). Relatório: [R-002](relatorios/R-002_2026-11-30_concepcao.md).
-> Decisões sugeridas que precisam de validação: [pendencias.md](pendencias.md) (P-02 a P-09).
-> Os itens 4 (permissões), 5 (telas e rotas) e 6 (estrutura) entram depois da aprovação.
+> **Status: validada pelo PO/SM em 02/12/2026** (itens 1 a 3 do Prompt 1). Relatório: [R-002](relatorios/R-002_2026-11-30_concepcao.md).
+> As propostas P-02 a P-09 foram aceitas como sugerido (decisões D-09 a D-16 em [decisoes.md](decisoes.md)).
+> Itens 4 a 6: [permissoes.md](permissoes.md), [telas-e-rotas.md](telas-e-rotas.md) e [ambiente.md](ambiente.md).
 
 Fluxo: ideia → problema → usuários → perfis → funcionalidades → entidades → relacionamentos.
 
@@ -42,7 +42,7 @@ Origem: **P** = ideia inicial do professor · **A1** mensagens · **A2** conceit
 | # | História | Aula | Origem | Critérios de aceite essenciais |
 | --- | --- | --- | --- | --- |
 | H05 | Como **admin**, quero cadastrar, editar e desativar **professores**. | SEG | M | Nome, e-mail, situação. E-mail único. Desativa em vez de excluir. |
-| H06 | Como **admin**, quero cadastrar, editar e desativar **responsáveis**. | SEG | M | Idem; conta criada em ambiente servidor (ver P-09). |
+| H06 | Como **admin**, quero cadastrar, editar e desativar **responsáveis**. | SEG | M | Idem; conta criada no painel do Supabase e completada na aplicação (D-16). |
 | H07 | Como **admin**, quero cadastrar, editar e desativar **alunos** numa turma. | SEG | M | Nome, matrícula única, turma, situação. |
 | H08 | Como **admin**, quero **vincular responsáveis a alunos**. | SEG | M | N:N, sem vínculo duplicado, vínculo pode ser desativado. |
 | H09 | Como **admin**, quero manter **turmas e disciplinas**. | SEG | M | Interface simples; pode começar com dados fictícios via SQL. |
@@ -228,14 +228,14 @@ erDiagram
 Menor de idade, fora do escopo de acesso. Fica em `alunos`, sem `auth.users`; os responsáveis vinculados veem por ele.
 `mensagens.id_aluno` é só o **contexto** da conversa.
 
-### Como os vínculos sustentam o RLS (prévia do item 4)
+### Como os vínculos sustentam o RLS (detalhe em [permissoes.md](permissoes.md))
 | Quem | Pode ver um aluno quando… |
 | --- | --- |
 | professor | existe `oferta` ativa com `id_professor = auth.uid()` e `id_turma = aluno.id_turma` |
 | responsável | existe `responsaveis_alunos` ativo com `id_responsavel = auth.uid()` e aquele `id_aluno` |
 | mensagem | remetente = `auth.uid()`, e um participante é professor do aluno e o outro é responsável por ele |
 
-Funções `security definer`: `is_admin()`, `e_professor_do_aluno()`, `e_responsavel_do_aluno()`.
+Funções `security definer`: ver [permissoes.md](permissoes.md) §2.
 
 ### Conferência do exemplo didático
 80 previstas, 60 registradas, 48 presenças, 12 faltas → **80% (Regular)**; limite = piso(80 × 25 / 100) = **20**; restantes = **8**;
