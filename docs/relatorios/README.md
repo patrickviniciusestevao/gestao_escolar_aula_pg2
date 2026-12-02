@@ -15,7 +15,8 @@ o conceito da disciplina aplicado, como testar, o que ficou pendente e o que pre
 | [R-003](R-003_2026-11-30_analise-legado-e-harness.md) | 2026-11-30 | 1a | Análise do legado e adoção do harness | 86e278c |
 | [R-004](R-004_2026-12-02_push-e-quadro.md) | 2026-12-02 | — | Repositório renomeado, push a cada prompt e Quadro dos Projetos | 86e278c |
 | [R-005](R-005_2026-12-02_validacao-etapas-1-e-1a.md) | 2026-12-02 | 1, 1a | Validação das etapas 1 e 1a pelo PO/SM e primeiro push | 151dd05 |
-| [R-006](R-006_2026-12-02_permissoes-telas-rotas.md) | 2026-12-02 | 2 | Permissões (matriz + RLS), telas e rotas, ambiente | ver git log |
+| [R-006](R-006_2026-12-02_permissoes-telas-rotas.md) | 2026-12-02 | 2 | Permissões (matriz + RLS), telas e rotas, ambiente | 75bd11e |
+| [R-007](R-007_2026-12-02_validacao-etapa-2.md) | 2026-12-02 | 2 | Validação da etapa 2 e Supabase criado em conta separada | ver git log |
 
 ## Modelo
 

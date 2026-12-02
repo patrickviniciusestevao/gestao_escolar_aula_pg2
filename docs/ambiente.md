@@ -6,9 +6,13 @@
 Descrita no [README](../README.md#estrutura) e no [HARNESS](../HARNESS.md#estrutura-do-repositório) (`docs/`, `specs/`, `frontend/`, `database/`).
 
 ## Supabase
+> O Supabase está numa **conta diferente** da do GitHub e da Vercel (D-17). Por isso não se usa a integração automática
+> Vercel ↔ Supabase: a URL e a chave pública são copiadas à mão do Supabase (Project Settings → API Keys / Data API)
+> para o `frontend/.env` e para as variáveis da Vercel.
+
 | O quê | Onde | Etapa |
 |---|---|---|
-| Criar o projeto (região São Paulo) | painel do Supabase | 4 |
+| Criar o projeto | painel do Supabase | ✅ criado pelo dono em 2026-12-02 |
 | Executar `database/schema.sql` | SQL Editor (o dono executa) | 4 |
 | Desligar **Allow new users to sign up** (sem cadastro público) | Authentication → Sign In / Providers | 4 |
 | Desligar **Confirm email** (limite de e-mails por hora trava a turma) | Authentication → Sign In / Providers → Email | 4 |

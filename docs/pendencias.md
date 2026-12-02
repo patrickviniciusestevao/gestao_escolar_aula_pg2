@@ -10,7 +10,6 @@
 |---|---|---|---|
 | P-11 | O professor pode **excluir uma aula** registrada por engano (as frequências dela somem junto)? Ver [permissoes.md](permissoes.md) | Sim, com confirmação; o resto do histórico fica | 3 |
 | P-12 | O professor vê só as ocorrências **que ele registrou** ou todas as do aluno (inclusive de outros professores)? | Só as que ele registrou (acesso mínimo) | 3 |
-| P-13 | Validar a matriz de permissões, as telas e as rotas (etapa 2) | — | 3 |
 
 ## Resolvidas
 
@@ -26,4 +25,5 @@
 | P-07 | Conceito e cota calculados no frontend, com as faixas num único arquivo? | Sim, como sugerido (D-14) | 2026-12-02 |
 | P-08 | O professor pode **editar e excluir as próprias ocorrências**? (O Prompt 1 não define.) | Como sugerido: editar sim, excluir não (D-15) | 2026-12-02 |
 | P-09 | Criação de contas de professor/responsável: Edge Function já na segunda, ou plano B (admin cria a conta no painel do Supabase e a aplicação completa nome e perfil; Edge Function na quarta)? | Como sugerido: plano B na segunda (D-16) | 2026-12-02 |
+| P-13 | Validar a matriz de permissões, as telas e as rotas (etapa 2) | Validada pelo dono (R-007) | 2026-12-02 |
 | P-10 | Git: commits na `main` e quando fazer push? | Commit + push na `main` ao final de **cada prompt** (D-08) | 2026-12-02 |
