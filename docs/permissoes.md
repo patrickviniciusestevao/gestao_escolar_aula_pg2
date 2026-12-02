@@ -1,8 +1,7 @@
 # Permissões — quem pode fazer o quê, e como o banco garante
 
-> **Status: proposta da etapa 2 — aguardando validação do dono** (item 4 do Prompt 1). Relatório: [R-006](relatorios/R-006_2026-12-02_permissoes-telas-rotas.md).
+> **Status: validada pelo dono em 02/12/2026; implementada em [`database/schema.sql`](../database/schema.sql) (etapa 3)** (item 4 do Prompt 1). Relatório: [R-006](relatorios/R-006_2026-12-02_permissoes-telas-rotas.md).
 > Base: modelo de dados de [concepcao.md](concepcao.md) §3 e as decisões D-09 a D-16 em [decisoes.md](decisoes.md).
-> O SQL de verdade (políticas, funções e triggers) é gerado na **etapa 3** (`database/schema.sql`) a partir desta matriz.
 
 ## A ideia em uma frase
 **Quem protege o dado é o banco.** O React esconde menus e bloqueia rotas, mas qualquer pessoa com a chave pública pode chamar a API do
@@ -17,7 +16,7 @@ Supabase direto. Por isso cada tabela tem **RLS** (Row Level Security): o Postgr
 | G3 | Conta desativada (`ativo = false`) não lê nem grava dado nenhum, só o próprio perfil (para a tela mostrar "conta desativada") | toda função auxiliar começa conferindo `ativo` de quem chama |
 | G4 | Ninguém escolhe ou altera o próprio `role` nem o próprio `ativo`, nem o admin (evita se trancar fora do sistema) | trigger `before update` em `profiles` |
 | G5 | Ninguém cria `profiles` pela API: o perfil nasce do trigger em `auth.users` | sem política de `insert` em `profiles` |
-| G6 | **Sem exclusão física** de cadastros: desativa (`ativo = false`) | sem política de `delete` (única exceção: aula, ver P-11) |
+| G6 | **Sem exclusão física** de cadastros: desativa (`ativo = false`) | sem política de `delete` (única exceção: aula registrada por engano, D-18) |
 | G7 | O admin **não** lê nem grava aulas, frequências, ocorrências e mensagens (acesso mínimo, Prompt 1 §2) | essas tabelas não têm política para o admin |
 | G8 | Totais, percentual, conceito e cota não ficam no banco: são calculados no front a partir das linhas que o RLS já liberou (D-14) | — |
 
@@ -31,9 +30,14 @@ consultar `ofertas` e `responsaveis_alunos` mesmo quando quem chamou não pode l
 | `meu_role()` | (devolve texto) o `role` de `auth.uid()`, **só se** o perfil estiver ativo; senão `null` |
 | `is_admin()` | `meu_role() = 'admin'` |
 | `e_professor_da_oferta(id_oferta)` | a oferta está ativa e `id_professor = auth.uid()` (professor ativo) |
+| `e_professor_da_aula(id_aula)` | a aula é de uma oferta minha |
 | `e_professor_do_aluno(id_aluno)` | existe oferta ativa minha na turma do aluno (aluno ativo) |
 | `e_responsavel_do_aluno(id_aluno)` | existe vínculo ativo em `responsaveis_alunos` meu com esse aluno (responsável ativo) |
+| `e_responsavel_na_turma(id_turma)` | tenho filho (vínculo ativo) nessa turma |
+| `e_responsavel_da_oferta(id_oferta)` | a oferta ativa é da turma de um filho meu |
+| `pode_lancar_frequencia(id_aula, id_aluno)` | a aula é minha **e** o aluno ativo é da turma da oferta |
 | `pode_conversar(id_outro, id_aluno)` | um é professor do aluno e o outro é responsável ativo pelo aluno, nos dois sentidos |
+| `e_interlocutor(id_profile)` | posso conversar com essa pessoa sobre algum aluno (para ler o nome dela) |
 
 ## 3. Matriz entidade × ação × perfil
 
@@ -41,9 +45,9 @@ Legenda: ✅ pode · ❌ não pode · 🔗 só com vínculo ativo (descrito na c
 
 | Tabela | Ação | admin | professor | responsável | Regra no banco (RLS / trigger) |
 |---|---|---|---|---|---|
-| **profiles** | ler | ✅ todos | 🔗 o próprio + responsáveis dos seus alunos | 🔗 o próprio + professores dos seus filhos | `id_profile = auth.uid() or is_admin() or` interlocutor via `pode_conversar` |
+| **profiles** | ler | ✅ todos | 🔗 o próprio + responsáveis dos seus alunos | 🔗 o próprio + professores dos seus filhos | `id_profile = auth.uid() or is_admin() or` `e_interlocutor(id_profile)` |
 | | criar | ❌ (pela API) | ❌ | ❌ | só o trigger de `auth.users` (G5); conta criada no painel do Supabase (D-16) |
-| | editar | ✅ nome, e-mail, role, ativo | ❌ | ❌ | `update` só com `is_admin()`; trigger impede mexer no próprio `role`/`ativo` (G4) |
+| | editar | ✅ nome, role, ativo (o e-mail é o login: muda no painel do Supabase) | ❌ | ❌ | `update` só com `is_admin()` e só nas colunas `nome`, `role`, `ativo`; trigger impede mexer no próprio `role`/`ativo` (G4) |
 | | excluir | ❌ | ❌ | ❌ | desativar (G6) |
 | **turmas** · **disciplinas** | ler | ✅ | ✅ | ✅ | qualquer usuário ativo (`meu_role() is not null`): é catálogo, sem dado pessoal |
 | | criar / editar | ✅ | ❌ | ❌ | `is_admin()` |
@@ -59,11 +63,11 @@ Legenda: ✅ pode · ❌ não pode · 🔗 só com vínculo ativo (descrito na c
 | | excluir | ❌ | ❌ | ❌ | desativar |
 | **aulas** | ler | ❌ | 🔗 das suas ofertas | 🔗 das ofertas da turma dos filhos | `e_professor_da_oferta(id_oferta) or` responsável de algum aluno da turma |
 | | criar / editar | ❌ | 🔗 nas suas ofertas | ❌ | `with check (e_professor_da_oferta(id_oferta))` |
-| | excluir | ❌ | 🔗 aula registrada por engano (apaga as frequências junto) | ❌ | **proposta P-11** — `e_professor_da_oferta(id_oferta)` |
+| | excluir | ❌ | 🔗 aula registrada por engano (apaga as frequências junto) | ❌ | D-18 — `e_professor_da_oferta(id_oferta)` |
 | **frequencias** | ler | ❌ | 🔗 das suas aulas | 🔗 só dos filhos | `e_professor_da_oferta(oferta da aula) or e_responsavel_do_aluno(id_aluno)` |
 | | criar / corrigir | ❌ | 🔗 aula sua **e** aluno da turma da oferta | ❌ | `with check` com as duas condições; `unique (id_aula, id_aluno)` impede duplicar |
 | | excluir | ❌ | ❌ | ❌ | só some junto com a aula (`on delete cascade`) |
-| **ocorrencias** | ler | ❌ | 🔗 as que ele registrou (**proposta P-12**) | 🔗 as dos filhos | `id_professor = auth.uid() or e_responsavel_do_aluno(id_aluno)` |
+| **ocorrencias** | ler | ❌ | 🔗 as que ele registrou (D-19) | 🔗 as dos filhos | `id_professor = auth.uid() or e_responsavel_do_aluno(id_aluno)` |
 | | criar | ❌ | 🔗 aluno seu; oferta (se informada) sua | ❌ | `with check (id_professor = auth.uid() and e_professor_do_aluno(id_aluno) and (id_oferta is null or e_professor_da_oferta(id_oferta)))` |
 | | editar | ❌ | 🔗 as próprias (D-15) | ❌ | mesma regra no `using` e no `with check` (não troca o autor) |
 | | excluir | ❌ | ❌ (D-15) | ❌ | sem política de `delete`: preserva o histórico |

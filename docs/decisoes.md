@@ -22,3 +22,5 @@
 | D-15 | 2026-12-02 | Professor **edita** as próprias ocorrências e **não exclui** (preserva o histórico) | P-08 (aceita pelo dono como sugerido) |
 | D-16 | 2026-12-02 | Contas de professor e responsável pelo plano B: o admin cria no painel do Supabase e completa nome e perfil na aplicação; Edge Function fica para a etapa 18 | P-09 (aceita pelo dono como sugerido) |
 | D-17 | 2026-12-02 | Supabase em conta separada da do GitHub/Vercel; projeto já criado. Variáveis `VITE_*` configuradas à mão na Vercel (sem a integração do marketplace) | R-007 (informado pelo dono) |
+| D-18 | 2026-12-02 | O professor pode **excluir uma aula** registrada por engano (com confirmação); as frequências dela vão junto | P-11 (aceita pelo dono como sugerido) |
+| D-19 | 2026-12-02 | O professor vê só as ocorrências **que ele registrou** (acesso mínimo) | P-12 (aceita pelo dono como sugerido) |

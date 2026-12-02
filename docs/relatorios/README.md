@@ -16,7 +16,8 @@ o conceito da disciplina aplicado, como testar, o que ficou pendente e o que pre
 | [R-004](R-004_2026-12-02_push-e-quadro.md) | 2026-12-02 | — | Repositório renomeado, push a cada prompt e Quadro dos Projetos | 86e278c |
 | [R-005](R-005_2026-12-02_validacao-etapas-1-e-1a.md) | 2026-12-02 | 1, 1a | Validação das etapas 1 e 1a pelo PO/SM e primeiro push | 151dd05 |
 | [R-006](R-006_2026-12-02_permissoes-telas-rotas.md) | 2026-12-02 | 2 | Permissões (matriz + RLS), telas e rotas, ambiente | 75bd11e |
-| [R-007](R-007_2026-12-02_validacao-etapa-2.md) | 2026-12-02 | 2 | Validação da etapa 2 e Supabase criado em conta separada | ver git log |
+| [R-007](R-007_2026-12-02_validacao-etapa-2.md) | 2026-12-02 | 2 | Validação da etapa 2 e Supabase criado em conta separada | 093594f |
+| [R-008](R-008_2026-12-02_schema-sql.md) | 2026-12-02 | 3 | `database/schema.sql` comentado (tabelas, funções, triggers, RLS) | ver git log |
 
 ## Modelo
 
