@@ -25,3 +25,4 @@
 | D-18 | 2026-12-02 | O professor pode **excluir uma aula** registrada por engano (com confirmação); as frequências dela vão junto | P-11 (aceita pelo dono como sugerido) |
 | D-19 | 2026-12-02 | O professor vê só as ocorrências **que ele registrou** (acesso mínimo) | P-12 (aceita pelo dono como sugerido) |
 | D-20 | 2026-12-02 | Menu de cada perfil já mostra todas as telas previstas; as que ainda não existem abrem "Em construção — etapa N". Menu e rotas saem de uma lista só (`routes/menus.js`) | R-014 |
+| D-21 | 2026-12-02 | O schema dá GRANT explícito às tabelas para `authenticated` (e nada para `anon`), sem depender do acesso automático do Supabase; o RLS continua decidindo as linhas | R-015 |

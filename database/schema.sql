@@ -632,9 +632,18 @@ create policy mensagens_update_destinatario on public.mensagens
 
 -- =====================================================================================================
 -- 6. PERMISSÕES POR COLUNA
--- O RLS escolhe as LINHAS; o GRANT escolhe as COLUNAS. O Supabase libera tudo por padrão para anon e
--- authenticated; aqui fechamos o que não deve ser alterado.
+-- O RLS escolhe as LINHAS; o GRANT escolhe as TABELAS e COLUNAS. Sem GRANT o banco responde
+-- "permission denied" antes de olhar o RLS. Não dependemos do acesso automático do Supabase (que pode
+-- vir desligado em projetos novos): liberamos as tabelas para "authenticated" e fechamos as colunas.
+-- (Correção da etapa 3a — migration 001 / R-015.)
 -- =====================================================================================================
+
+-- Pessoa logada pode usar as tabelas; o RLS decide em quais linhas.
+grant select, insert, update, delete on
+  public.profiles, public.turmas, public.disciplinas, public.alunos, public.responsaveis_alunos,
+  public.ofertas, public.aulas, public.frequencias, public.ocorrencias, public.mensagens
+to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
 
 -- Visitante sem login não tem acesso a nenhuma tabela da aplicação (reforça G2).
 revoke all on all tables in schema public from anon;

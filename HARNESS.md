@@ -88,7 +88,7 @@ estrutura_legado/  referência local de outro projeto (fora do git)
 - FK com o nome da PK referenciada; papéis diferentes ganham o nome do papel (`id_professor`, `id_responsavel`, `id_remetente`).
 - Exceção: `profiles.id_profile` = `auth.users.id` (uuid).
 - Nomes de constraint: `uk_<tabela>_<coluna>`, `chk_<tabela>_<regra>`, `fk_<tabela>_<referência>`, `idx_<tabela>_<coluna>`.
-- **RLS ligado em todas as tabelas**; funções auxiliares (`is_admin()` etc.) com `security definer` e `set search_path`.
+- **RLS ligado em todas as tabelas** e **GRANT explícito** para `authenticated` em toda tabela nova (não depender do acesso automático do Supabase; ver R-015); funções auxiliares (`is_admin()` etc.) com `security definer` e `set search_path`.
 - Totais, percentuais e conceitos **não são armazenados**: são calculados.
 - Preferir **desativar** (`ativo = false`) a excluir quando houver histórico.
 

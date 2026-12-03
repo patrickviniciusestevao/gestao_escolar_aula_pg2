@@ -24,6 +24,7 @@ o conceito da disciplina aplicado, como testar, o que ficou pendente e o que pre
 | [R-012](R-012_2026-12-02_validacao-etapa-6.md) | 2026-12-02 | 6 | Validação da etapa 6 pelo PO/SM | ver git log |
 | [R-013](R-013_2026-12-02_variaveis-vercel-conferidas.md) | 2026-12-02 | 6 | Variáveis do Supabase na Vercel conferidas no site publicado | ver git log |
 | [R-014](R-014_2026-12-02_rotas-layout.md) | 2026-12-02 | 7 | Rotas: RotaPrivada, rota por perfil, Layout com Outlet, acesso negado e 404 | ver git log |
+| [R-015](R-015_2026-12-02_grants-authenticated.md) | 2026-12-02 | 3a | Correção: GRANT das tabelas para usuários logados (migration 001) | ver git log |
 
 ## Modelo
 
