@@ -23,7 +23,7 @@ Ajuste sem avançar: `Corrija na etapa 5: <o que está errado>` (gera um relató
 | 3 | `database/schema.sql` comentado: tabelas, constraints, triggers, `is_admin()`, RLS | Banco | concepção §3 | ✅ executado pelo dono em 02/12/2026 | [R-008](relatorios/R-008_2026-12-02_schema-sql.md) |
 | 4 | Dono executa o schema no Supabase; desativa confirmação de e-mail e cadastro público (projeto já criado em 02/12/2026) | Dono | — | ✅ feito pelo dono em 02/12/2026 | [R-009](relatorios/R-009_2026-12-02_dados-ficticios.md) |
 | 5 | Dados fictícios (turmas, disciplinas, alunos), contas de teste e promoção do 1º admin | Banco | — | ✅ executado pelo dono em 02/12/2026 | [R-009](relatorios/R-009_2026-12-02_dados-ficticios.md) |
-| 6 | `.env`, `services/auth`, `AuthContext`, tela de login, sair, conta desativada | Front | H01–H03 | ☑️ | [R-010](relatorios/R-010_2026-12-02_login-authcontext.md) |
+| 6 | `.env`, `services/auth`, `AuthContext`, tela de login, sair, conta desativada | Front | H01–H03 | ✅ concluída — validada pelo PO/SM em 02/12/2026 | [R-010](relatorios/R-010_2026-12-02_login-authcontext.md), [R-012](relatorios/R-012_2026-12-02_validacao-etapa-6.md) |
 | 7 | Rotas: `RotaPrivada`, rota por perfil, Layout com `Outlet`, acesso negado e 404 | Front | H04 | ⏳ | — |
 | 8 | Admin: alunos, turmas e disciplinas (listar, criar, editar, desativar) | Front | H07, H09 | ⏳ | — |
 | 9 | Admin: professores e responsáveis + vínculos responsável–aluno | Front | H05, H06, H08 | 🔒 P-09 | — |
