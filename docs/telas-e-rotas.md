@@ -1,6 +1,6 @@
 # Telas e rotas
 
-> **Status: proposta da etapa 2 — aguardando validação do dono** (item 5 do Prompt 1). Relatório: [R-006](relatorios/R-006_2026-12-02_permissoes-telas-rotas.md).
+> **Status: validada pelo PO/SM em 02/12/2026 (etapa 2); rotas da etapa 7 implementadas (R-014)** (item 5 do Prompt 1). Relatório: [R-006](relatorios/R-006_2026-12-02_permissoes-telas-rotas.md).
 > Quem pode ver cada dado está em [permissoes.md](permissoes.md). A rota só organiza a navegação: **quem protege o dado é o RLS**.
 
 ## Como as rotas se protegem (React Router)

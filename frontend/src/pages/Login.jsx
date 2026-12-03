@@ -1,18 +1,26 @@
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
+import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../contexts/useAuth'
+import Carregando from '../components/Carregando'
 import { mensagemDeErroDeLogin } from '../services/auth'
 
 // Tela de login (H01). Única porta de entrada: não existe cadastro público.
 // Formulário CONTROLADO: o valor de cada campo vive no state e o input só mostra o state.
 export default function Login() {
-  const { entrar } = useAuth()
+  const { sessao, carregando, entrar } = useAuth()
+  const location = useLocation()
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
 
   // useMutation: usado para AÇÕES (gravar, entrar). Dá isPending e error prontos.
   // Depois de entrar, o AuthContext percebe a nova sessão sozinho (onAuthStateChange).
   const login = useMutation({ mutationFn: () => entrar(email.trim(), senha) })
+
+  // Quem já está logado não fica no login: volta para a página que tinha pedido
+  // (guardada pela RotaPrivada em location.state) ou para "/", que leva ao painel do perfil.
+  if (carregando) return <Carregando texto="Verificando sua sessão…" />
+  if (sessao) return <Navigate to={location.state?.de ?? '/'} replace />
 
   function enviar(evento) {
     evento.preventDefault() // impede o navegador de recarregar a página
