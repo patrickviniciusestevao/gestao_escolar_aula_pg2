@@ -22,6 +22,7 @@ o conceito da disciplina aplicado, como testar, o que ficou pendente e o que pre
 | [R-010](R-010_2026-12-02_login-authcontext.md) | 2026-12-02 | 6 | Login, AuthContext, sair e conta desativada | 79db0dd |
 | [R-011](R-011_2026-12-02_vercel-variaveis.md) | 2026-12-02 | 6 | Passo a passo das variáveis na Vercel e domínio de produção | ver git log |
 | [R-012](R-012_2026-12-02_validacao-etapa-6.md) | 2026-12-02 | 6 | Validação da etapa 6 pelo PO/SM | ver git log |
+| [R-013](R-013_2026-12-02_variaveis-vercel-conferidas.md) | 2026-12-02 | 6 | Variáveis do Supabase na Vercel conferidas no site publicado | ver git log |
 
 ## Modelo
 

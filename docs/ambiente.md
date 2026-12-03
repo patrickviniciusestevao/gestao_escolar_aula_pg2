@@ -50,4 +50,5 @@ Endereço de produção: **https://gestao-escolar-aula-pg2.vercel.app**. Projeto
 - Root Directory = `frontend`, preset Vite.
 - Variáveis `VITE_*`: Settings → **Environment Variables** → Add → marcar Production e Preview → salvar → **Redeploy**
   (o Vite grava as variáveis no build; sem um deploy novo, o site continua sem elas). Sem elas o site mostra "Configuração do Supabase ausente" (B-05).
+  ✅ Cadastradas pelo dono em 02/12/2026 (Production), conferidas no site publicado (R-013). Preview ainda sem elas: só faz falta se surgir deploy de outra branch.
 - `frontend/vercel.json` reescreve todas as rotas para `/index.html`.
